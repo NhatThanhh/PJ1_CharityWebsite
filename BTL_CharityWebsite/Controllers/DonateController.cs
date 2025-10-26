@@ -305,9 +305,8 @@ namespace BTL_CharityWebsite.Controllers
 
             if (checkSignature)
             {
-                // Lấy mã giao dịch từ phản hồi VNPay
                 string vnp_ResponseCode = Request.QueryString["vnp_ResponseCode"];
-                string txnRef = Request.QueryString["vnp_TxnRef"]; // Mã tham chiếu của QUYENGOP
+                string txnRef = Request.QueryString["vnp_TxnRef"]; 
                 int maQG;
                 if (!int.TryParse(txnRef, out maQG))
                 {
@@ -329,11 +328,8 @@ namespace BTL_CharityWebsite.Controllers
                             var quyenGop = db.QUYENGOPs.SingleOrDefault(q => q.MaQG == maQG);
                             if (quyenGop != null)
                             {
-                                // Xóa chi tiết quyên góp
                                 var chiTietQuyenGop = db.CHITIETQUYENGOPs.Where(ct => ct.MaQG == maQG).ToList();
                                 db.CHITIETQUYENGOPs.RemoveRange(chiTietQuyenGop);
-
-                                // Xóa quyên góp chính
                                 db.QUYENGOPs.Remove(quyenGop);
                                 foreach (var item in chiTietQuyenGop)
                                 {
